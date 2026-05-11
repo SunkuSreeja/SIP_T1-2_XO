@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe | Futuristic Tic Tac Toe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    <canvas id="particleCanvas"></canvas>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="title">TIC TAC TOE</h1>
+                <p class="subtitle">3D MULTIPLAYER STRATEGY</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-label">LEVEL</span>
+                    <span class="stat-value" id="levelDisplay">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">ROUND</span>
+                    <span class="stat-value" id="roundDisplay">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">COMBO</span>
+                    <span class="stat-value glow" id="comboDisplay">0</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn-icon" id="soundBtn" title="Toggle Sound">🔊</button>
+                <button class="btn-icon" id="themeBtn" title="Switch Theme">🎨</button>
+                <button class="btn-icon" id="helpBtn" title="Help">❓</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar left-sidebar">
+                <div class="panel">
+                    <h3 class="panel-title">GAME MODE</h3>
+                    <div class="button-group">
+                        <button class="btn-mode active" data-mode="3x3">CLASSIC 3×3</button>
+                        <button class="btn-mode" data-mode="5x5">ADVANCED 5×5</button>
+                        <button class="btn-mode" data-mode="7x7">CHAOS 7×7</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3 class="panel-title">DIFFICULTY</h3>
+                    <div class="button-group">
+                        <button class="btn-diff active" data-diff="easy">EASY</button>
+                        <button class="btn-diff" data-diff="smart">SMART</button>
+                        <button class="btn-diff" data-diff="impossible">IMPOSSIBLE</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3 class="panel-title">PLAYER STATS</h3>
+                    <div class="stats-box">
+                        <div class="stat-row">
+                            <span>Wins</span>
+                            <span class="stat-num" id="playerWins">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Losses</span>
+                            <span class="stat-num" id="playerLosses">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Winrate</span>
+                            <span class="stat-num" id="winrate">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3 class="panel-title">ACTIVE POWERS</h3>
+                    <div class="power-list" id="powerList">
+                        <span class="power-badge">GRAVITY DROP</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Game Center -->
+            <main class="game-center">
+                <!-- Game Info Bar -->
+                <div class="info-bar">
+                    <div class="info-item">
+                        <span id="gameStatus">PLAYER X TURN</span>
+                    </div>
+                    <div class="info-item">
+                        <span id="modeInfo">Classic Mode • 3 in a row</span>
+                    </div>
+                </div>
+
+                <!-- Board Container -->
+                <div class="board-viewport">
+                    <div class="board-container" id="boardContainer">
+                        <div class="board" id="gameBoard"></div>
+                        <svg class="strike-line" id="strikeLine">
+                            <line class="line" x1="0" y1="0" x2="0" y2="0" />
+                        </svg>
+                        <div class="particle-overlay" id="particleOverlay"></div>
+                    </div>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="control-bar">
+                    <button class="btn-action" id="newGameBtn">NEW GAME</button>
+                    <button class="btn-action primary" id="continueBtn" style="display: none;">CONTINUE</button>
+                    <button class="btn-action" id="resetStatsBtn">RESET STATS</button>
+                </div>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar right-sidebar">
+                <div class="panel">
+                    <h3 class="panel-title">CURRENT POWER</h3>
+                    <div class="power-display" id="powerDisplay">
+                        <div class="power-icon">⚡</div>
+                        <div class="power-name">GRAVITY DROP</div>
+                        <div class="power-desc">Pieces fall from above</div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3 class="panel-title">AI STATS</h3>
+                    <div class="stats-box">
+                        <div class="stat-row">
+                            <span>AI Wins</span>
+                            <span class="stat-num" id="aiWins">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>AI Mode</span>
+                            <span class="stat-num" id="aiDiffDisplay">EASY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3 class="panel-title">SETTINGS</h3>
+                    <div class="settings-grid">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="soundToggle" checked>
+                            <span>Sound</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="particlesToggle" checked>
+                            <span>Particles</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="effectsToggle" checked>
+                            <span>Effects</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="autoPlayToggle">
+                            <span>Auto Play</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Win Modal -->
+        <div class="modal" id="winModal">
+            <div class="modal-content">
+                <div class="modal-close" id="closeWinModal">✕</div>
+                <div class="win-animation">
+                    <div class="win-text" id="winText">VICTORY!</div>
+                    <div class="win-particles"></div>
+                </div>
+                <div class="modal-body">
+                    <p id="winMessage">You conquered the quantum realm!</p>
+                    <div class="modal-buttons">
+                        <button class="btn-modal primary" id="continueWinBtn">CONTINUE</button>
+                        <button class="btn-modal" id="restartWinBtn">NEW GAME</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Help Modal -->
+        <div class="modal" id="helpModal">
+            <div class="modal-content">
+                <div class="modal-close" id="closeHelpModal">✕</div>
+                <h2>HOW TO PLAY</h2>
+                <div class="help-content">
+                    <div class="help-section">
+                        <h3>Modes</h3>
+                        <p>• <strong>Classic:</strong> 3x3 board, 3 in a row to win</p>
+                        <p>• <strong>Advanced:</strong> 5x5 board, 4 in a row to win</p>
+                        <p>• <strong>Chaos:</strong> 7x7 board, 5 in a row to win</p>
+                    </div>
+                    <div class="help-section">
+                        <h3>Gameplay Powers</h3>
+                        <p>• <strong>Gravity Drop:</strong> Pieces fall from above</p>
+                        <p>• <strong>Rotating Board:</strong> Board rotates every few moves</p>
+                        <p>• <strong>Portal Shift:</strong> Random cells teleport</p>
+                    </div>
+                </div>
+                <button class="btn-modal" onclick="document.getElementById('helpModal').classList.remove('active')">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
